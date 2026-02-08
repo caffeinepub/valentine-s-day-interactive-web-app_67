@@ -1,0 +1,171 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 4,
+  "summary": "A romantic, pink-and-white themed interactive “Be my Valentine?” web experience with coercive refusal flow: clicking “No” progressively enlarges the “Yes” button while changing the refusal prompt through escalating messages until the user clicks “Yes,” which shows a celebratory meme/message. In addition to the existing React+Tailwind app structure and ICP auth scaffolding, the user also wants the experience to be easily runnable on mobile Chrome as a simple HTML/CSS/JS page.",
+  "architectural_notes": [
+    "Frontend is a Vite/React SPA using component-driven UI (App, ValentineQuestion, ValentineSuccess, Footer).",
+    "Styling uses Tailwind CSS with CSS-variable driven OKLCH color tokens and dark mode via the `class` strategy; custom keyframe animations implemented in CSS and complemented by tailwindcss-animate plugin.",
+    "State management is primarily local React state for simple view switching (question vs success).",
+    "Data/agent layer is prepared for Internet Computer integration: Internet Identity auth context (AuthClient) provides an Identity, and a `useActor` hook creates an authenticated/anonymous canister actor; React Query is used for caching and invalidation around actor changes.",
+    "Backend is a Motoko canister placeholder (`actor {}`) with no exposed methods; frontend actor interface is referenced but not shown here (generated declarations likely exist elsewhere).",
+    "User requirement: support an easy-to-run, single-file HTML/CSS/JS version for mobile Chrome (in addition to the React/Tailwind SPA)."
+  ],
+  "known_issues": [
+    "Backend canister (`backend/main.mo`) is empty, so there is no implemented server-side functionality despite frontend hooks for actor/auth.",
+    "The Valentine UI flow currently appears independent of Internet Identity and the actor hook; authentication/actor are initialized globally but not used by the visible components.",
+    "Potential duplicate/overlapping global styles: both `frontend/src/index.css` (Valentine theme) and `frontend/index.css` (generic token set) exist; depending on build tooling, this can cause confusion or unintended styling if both are included.",
+    "`useInternetIdentity.login()` sets a `loginError` state when the user is already authenticated (\"User is already authenticated\"), which may be undesirable UX (could be a no-op instead of an error).",
+    "`useActor` invalidates and then refetches all non-actor queries whenever the actor instance appears/changes; this can cause unnecessary double fetching and network churn in larger apps.",
+    "The “No” button positioning logic uses random translate values and may move partially off-screen on some viewport sizes despite basic width/height considerations."
+  ],
+  "isFixRequest": false,
+  "imageRequirements": "## Edit Images\n- Add bold, romantic caption text that matches the new success message style (valentine-success-meme.dim_400x400.png > valentine-success-meme-love-you.dim_400x400.png)",
+  "existing_features": [
+    {
+      "id": "IF-1",
+      "title": "Two-step Valentine UI flow (question → success)",
+      "synonyms": [
+        "View switching",
+        "Question/success state machine"
+      ],
+      "description": "The main App toggles between the Valentine question screen and the success screen using local React state (`showSuccess`). Clicking “Yes” transitions to the success view.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-2",
+      "title": "Interactive “No” button that evades hover/touch",
+      "synonyms": [
+        "Shy No button",
+        "Evasive button interaction"
+      ],
+      "description": "The ValentineQuestion component renders “Yes” and “No” buttons; the “No” button moves to a randomized translated position on mouse enter or touch start, making it difficult to click.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-3",
+      "title": "Animated Valentine decorations and transitions",
+      "synonyms": [
+        "Floating hearts",
+        "Fade-in animation",
+        "Pulsing heart animation"
+      ],
+      "description": "UI includes multiple floating heart/sparkle icons and custom animations (float, pulse-heart, fade-in) applied to components to create a festive Valentine theme.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-4",
+      "title": "Success screen with celebration message, image, and restart",
+      "synonyms": [
+        "Confirmation screen",
+        "Celebration view"
+      ],
+      "description": "ValentineSuccess displays a congratulatory message, an embedded meme image from `/assets/generated/valentine-success-meme.dim_400x400.png`, and an “Ask Again” button that reloads the page to restart the flow.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-5",
+      "title": "Footer attribution component",
+      "synonyms": [
+        "Site footer"
+      ],
+      "description": "A reusable Footer component shows copyright text and a caffeine.ai attribution link with an animated heart icon.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-6",
+      "title": "Tailwind theme configuration with CSS variable color tokens and dark mode",
+      "synonyms": [
+        "Design system tokens",
+        "OKLCH theming"
+      ],
+      "description": "Tailwind is configured with a token-based color system (OKLCH via CSS variables), container sizing presets, additional plugins (typography, container queries, animate), and dark mode support via class toggling.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-7",
+      "title": "Internet Identity authentication provider (AuthClient)",
+      "synonyms": [
+        "ICP login context",
+        "InternetIdentityProvider"
+      ],
+      "description": "A React context provider initializes DFINITY AuthClient, loads an existing authenticated identity on mount, and exposes `login`, `clear` (logout), identity state, and detailed login status flags (initializing/idle/logging-in/success/loginError).",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-8",
+      "title": "ICP canister actor creation hook with identity-aware caching",
+      "synonyms": [
+        "useActor",
+        "Authenticated/anonymous actor"
+      ],
+      "description": "`useActor` uses React Query to create and cache a backend canister actor. It creates an anonymous actor when no identity is present and an authenticated actor when logged in, and invalidates/refetches dependent queries when the actor changes (e.g., on identity change).",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-9",
+      "title": "React Query app-wide setup",
+      "synonyms": [
+        "QueryClientProvider integration"
+      ],
+      "description": "The app sets up a global QueryClient and provides it via QueryClientProvider, enabling React Query hooks (including `useActor`) across the component tree.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-current-evasive-no-button-behavior-in-frontend-src-components-valentinequestion-tsx-with-a-progressive-refusal-flow-each-time-the-user-clicks-the-refusal-button-the-yes-button-becomes-noticeably-larger-and-the-refusal-button-label-advances-through-this-exact-sequence-no-think-again-are-you-sure-you-to-pookie-please-don-t-do-this-to-me-i-am-gonna-cry-you-cant-say-no-after-the-final-label-is-shown-make-the-refusal-button-no-longer-a-viable-option-e-g-disable-it-or-hide-it-so-the-only-remaining-actionable-choice-is-yes",
+      "title": "Replace the current evasive “No” button behavior in `frontend/src/components/ValentineQuestion.tsx` with a progressive refusal flow: each time the user clicks the refusal button, the “Yes” button becomes noticeably larger and the refusal button label advances through this exact sequence: “No” → “Think again” → “Are you sure” → “You to pookie please” → “Don't do this to me” → “I am gonna cry” → “You cant say no”. After the final label is shown, make the refusal button no longer a viable option (e.g., disable it or hide it) so the only remaining actionable choice is “Yes”.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-success-screen-in-frontend-src-components-valentinesuccess-tsx-to-display-the-user-requested-celebratory-copy-yeaaaaaa-love-you-cutie-ensure-the-screen-still-shows-a-meme-image-and-remains-consistent-with-the-existing-romantic-pink-white-theme",
+      "title": "Update the success screen in `frontend/src/components/ValentineSuccess.tsx` to display the user-requested celebratory copy: “Yeaaaaaa love you cutie”. Ensure the screen still shows a meme image and remains consistent with the existing romantic pink/white theme.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-standalone-single-file-mobile-friendly-html-css-js-version-of-the-valentine-experience-that-can-be-opened-directly-in-chrome-on-a-phone-place-it-in-the-frontend-static-assets-e-g-frontend-public-valentine-standalone-html-and-implement-the-same-progressive-refusal-flow-and-success-view-including-the-meme-image-and-the-yeaaaaaa-love-you-cutie-message-using-only-plain-html-css-js-inside-that-file",
+      "title": "Add a standalone, single-file, mobile-friendly HTML/CSS/JS version of the Valentine experience that can be opened directly in Chrome on a phone. Place it in the frontend static assets (e.g., `frontend/public/valentine-standalone.html`) and implement the same progressive refusal flow and success view (including the meme image and the “Yeaaaaaa love you cutie” message) using only plain HTML/CSS/JS inside that file.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Replace evasive “No” behavior with a progressive refusal flow: on each click, enlarge the “Yes” button and change the “No” button label through prompts (e.g., “Think again” → “Are you sure” → “You can’t say no”) until user clicks “Yes”",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Update success screen copy/meme to display “yeaaaaaa cutie” after clicking “Yes”",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Provide a single-file, mobile-friendly standalone HTML/CSS/JS version of the Valentine page that can be opened directly in Chrome",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Valentine's Day Interactive Web App",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

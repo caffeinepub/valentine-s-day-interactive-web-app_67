@@ -1,0 +1,59 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-replace-the-current-evasive-no-button-behavior-in-frontend-src-components-valentinequestion-tsx-with-a-progressive-refusal-flow-each-time-the-user-clicks-the-refusal-button-the-yes-button-becomes-noticeably-larger-and-the-refusal-button-label-advances-through-this-exact-sequence-no-think-again-are-you-sure-you-to-pookie-please-don-t-do-this-to-me-i-am-gonna-cry-you-cant-say-no-after-the-final-label-is-shown-make-the-refusal-button-no-longer-a-viable-option-e-g-disable-it-or-hide-it-so-the-only-remaining-actionable-choice-is-yes",
+      "featureTitle": "Replace the current evasive “No” button behavior in `frontend/src/components/ValentineQuestion.tsx` with a progressive refusal flow: each time the user clicks the refusal button, the “Yes” button becomes noticeably larger and the refusal button label advances through this exact sequence: “No” → “Think again” → “Are you sure” → “You to pookie please” → “Don't do this to me” → “I am gonna cry” → “You cant say no”. After the final label is shown, make the refusal button no longer a viable option (e.g., disable it or hide it) so the only remaining actionable choice is “Yes”.",
+      "files": [
+        "frontend/src/components/ValentineQuestion.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-success-screen-in-frontend-src-components-valentinesuccess-tsx-to-display-the-user-requested-celebratory-copy-yeaaaaaa-love-you-cutie-ensure-the-screen-still-shows-a-meme-image-and-remains-consistent-with-the-existing-romantic-pink-white-theme",
+      "featureTitle": "Update the success screen in `frontend/src/components/ValentineSuccess.tsx` to display the user-requested celebratory copy: “Yeaaaaaa love you cutie”. Ensure the screen still shows a meme image and remains consistent with the existing romantic pink/white theme.",
+      "files": [
+        "frontend/src/components/ValentineSuccess.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-standalone-single-file-mobile-friendly-html-css-js-version-of-the-valentine-experience-that-can-be-opened-directly-in-chrome-on-a-phone-place-it-in-the-frontend-static-assets-e-g-frontend-public-valentine-standalone-html-and-implement-the-same-progressive-refusal-flow-and-success-view-including-the-meme-image-and-the-yeaaaaaa-love-you-cutie-message-using-only-plain-html-css-js-inside-that-file",
+      "featureTitle": "Add a standalone, single-file, mobile-friendly HTML/CSS/JS version of the Valentine experience that can be opened directly in Chrome on a phone. Place it in the frontend static assets (e.g., `frontend/public/valentine-standalone.html`) and implement the same progressive refusal flow and success view (including the meme image and the “Yeaaaaaa love you cutie” message) using only plain HTML/CSS/JS inside that file.",
+      "files": [
+        "frontend/public/valentine-standalone.html"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "kind": "build_request",
+  "title": "Update Valentine page to progressive “No” click flow, new success copy/meme, and provide standalone mobile HTML",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Replace the current evasive “No” button behavior in `frontend/src/components/ValentineQuestion.tsx` with a progressive refusal flow: each time the user clicks the refusal button, the “Yes” button becomes noticeably larger and the refusal button label advances through this exact sequence: “No” → “Think again” → “Are you sure” → “You to pookie please” → “Don't do this to me” → “I am gonna cry” → “You cant say no”. After the final label is shown, make the refusal button no longer a viable option (e.g., disable it or hide it) so the only remaining actionable choice is “Yes”.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "when she click to no, the size of yes increases and istead of no appear think again, if she click to think again increase the size of yes , repeat the process again changing think again to are you sure then you to pookie please then Don't do this to me then i am gonna cry  then you cant say no , forcing her to click only on yes"
+        ]
+      },
+      "acceptanceCriteria": [
+        "On desktop and mobile, the refusal button is clickable (not hover-dependent) and does not move away.",
+        "Each refusal click increases the visual size of the “Yes” button (by font-size and/or scale) and persists across subsequent clicks.",
+        "The refusal button text advances through the exact specified sequence with the exact spelling/casing/punctuation.",
+        "After reaching “You cant say no”, the refusal button is disabled or hidden and cannot be used to continue interaction.",
+        "Clicking “Yes” still triggers the existing transition to the success screen."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Update the success screen in `frontend/src/components/ValentineSuccess.tsx` to display the user-requested celebratory copy: “Yeaaaaaa love you cutie”. Ensure the screen still shows a meme image and remains consistent with the existing romantic pink/white theme.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "when she clicks yes, show her a meme image telling her yeaaaaaa love you cutie"
+        ]
+      },
+      "acceptanceCriteria": [
+        "After clicking “Yes”, the success screen prominently displays the exact text “Yeaaaaaa love you cutie”.",
+        "A meme image is still displayed on the success screen.",
+        "No other user-facing success copy contradicts the new requested message (remove/replace existing success text as needed)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add a standalone, single-file, mobile-friendly HTML/CSS/JS version of the Valentine experience that can be opened directly in Chrome on a phone. Place it in the frontend static assets (e.g., `frontend/public/valentine-standalone.html`) and implement the same progressive refusal flow and success view (including the meme image and the “Yeaaaaaa love you cutie” message) using only plain HTML/CSS/JS inside that file.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "be fully interactive using HTML, CSS, and Java script so that i can easily run it on by mobile using chrome."
+        ]
+      },
+      "acceptanceCriteria": [
+        "There is a single standalone HTML file in `frontend/public` that runs without any build step when opened directly in a mobile browser.",
+        "The standalone page implements the same refusal-button click sequence and “Yes” growth behavior as the React app.",
+        "The standalone page shows the success message “Yeaaaaaa love you cutie” and a meme image after “Yes” is clicked.",
+        "The standalone page uses a romantic pink-and-white theme."
+      ]
+    }
+  ],
+  "constraints": [
+    "Frontend files under `frontend/src/components/ui` and other `frontend.immutablePaths` must not be edited; compose existing UI components instead.",
+    "Keep the backend as a single Motoko actor; no backend changes are required for this purely UI feature set.",
+    "Use English for all user-facing text."
+  ],
+  "nonGoals": [
+    "Add or modify Internet Identity authentication behavior or require login to use the Valentine page.",
+    "Introduce any backend persistence or new Motoko APIs for this flow.",
+    "Add new routes or multi-page navigation beyond the existing question → success experience."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": [
+      "Add bold, romantic caption text that matches the new success message style (valentine-success-meme.dim_400x400.png > valentine-success-meme-love-you.dim_400x400.png)"
+    ]
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

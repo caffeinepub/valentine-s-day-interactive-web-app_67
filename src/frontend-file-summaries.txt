@@ -1,0 +1,8 @@
+{
+  "frontend/src/index.css": "Custom CSS with romantic pink/red OKLCH color system for Valentine's theme, including custom animations for floating hearts, pulsing effects, and fade-in transitions.",
+  "frontend/src/App.tsx": "Main application component that manages state between the question view and success view, with gradient background and footer.",
+  "frontend/src/components/ValentineQuestion.tsx": "Interactive question component with progressive refusal flow where clicking \"No\" increases the \"Yes\" button size and cycles through refusal messages until the \"No\" button disappears, forcing selection of \"Yes\".",
+  "frontend/src/components/ValentineSuccess.tsx": "Success screen component displaying \"Yeaaaaaa love you cutie\" message with the updated meme image, animated hearts, and a restart button.",
+  "frontend/src/components/Footer.tsx": "Simple footer component with copyright notice and caffeine.ai attribution with animated heart icon.",
+  "frontend/public/valentine-standalone.html": "Self-contained single-file HTML page with inline CSS and JavaScript implementing the same Valentine's question flow with progressive refusal behavior, optimized for mobile browsers."
+}

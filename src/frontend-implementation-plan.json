@@ -1,0 +1,63 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Valentine progressive “No” flow, updated success copy/meme, and standalone mobile HTML",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement progressive refusal click sequence that grows the “Yes” button and eventually disables/hides refusal, without moving buttons.",
+      "acceptanceCriteria": [
+        "On desktop and mobile, the refusal button is clickable (not hover-dependent) and does not move away.",
+        "Each refusal click increases the visual size of the “Yes” button (by font-size and/or scale) and persists across subsequent clicks.",
+        "The refusal button text advances through the exact specified sequence with the exact spelling/casing/punctuation.",
+        "After reaching “You cant say no”, the refusal button is disabled or hidden and cannot be used to continue interaction.",
+        "Clicking “Yes” still triggers the existing transition to the success screen."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ValentineQuestion.tsx",
+          "operation": "modify",
+          "description": "Replace the current hover/touch-driven evasive “No” behavior with a click-driven progressive refusal flow: track refusal clicks, advance the refusal label through the exact required sequence, and increase the “Yes” button’s size cumulatively on each refusal click (persisting across clicks). After the final label (“You cant say no”), make the refusal button non-viable (disable or hide) so only “Yes” remains. Keep button positions stable (no random movement) and ensure behavior works on both desktop and mobile. Use the shadcn-ui Button component for both actions; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Update success screen to show “Yeaaaaaa love you cutie” and use an updated meme image while preserving the romantic theme.",
+      "acceptanceCriteria": [
+        "After clicking “Yes”, the success screen prominently displays the exact text “Yeaaaaaa love you cutie”.",
+        "A meme image is still displayed on the success screen.",
+        "No other user-facing success copy contradicts the new requested message (remove/replace existing success text as needed)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ValentineSuccess.tsx",
+          "operation": "modify",
+          "description": "Replace existing success copy with the exact requested message “Yeaaaaaa love you cutie” (remove/replace any other success text that contradicts it). Update the meme image reference to use the edited asset at frontend/public/assets/generated/valentine-success-meme-love-you.dim_400x400.png, keeping the existing romantic pink/white styling. Use the shadcn-ui Button component as currently used; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/public/assets/generated/valentine-success-meme-love-you.dim_400x400.png",
+          "operation": "create",
+          "description": "Add the edited meme image asset produced from the requested edit (valentine-success-meme.dim_400x400.png → valentine-success-meme-love-you.dim_400x400.png) with bold romantic caption text matching the new success message style, so the React success screen can reference it as a static asset."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Create a standalone, single-file, mobile-friendly HTML/CSS/JS Valentine experience with the same refusal flow and success view.",
+      "acceptanceCriteria": [
+        "There is a single standalone HTML file in `frontend/public` that runs without any build step when opened directly in a mobile browser.",
+        "The standalone page implements the same refusal-button click sequence and “Yes” growth behavior as the React app.",
+        "The standalone page shows the success message “Yeaaaaaa love you cutie” and a meme image after “Yes” is clicked.",
+        "The standalone page uses a romantic pink-and-white theme."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/valentine-standalone.html",
+          "operation": "create",
+          "description": "Create a single self-contained HTML file (inline CSS + JS) that runs when opened directly in mobile Chrome. Implement the same progressive refusal label sequence and cumulative “Yes” growth behavior as in the React version, and show a success view with the exact text “Yeaaaaaa love you cutie” plus the meme image at frontend/public/assets/generated/valentine-success-meme-love-you.dim_400x400.png. Ensure a romantic pink-and-white theme and touch-friendly buttons."
+        }
+      ]
+    }
+  ]
+}
